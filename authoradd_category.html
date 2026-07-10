@@ -1,0 +1,30 @@
+{% include "author/author_header.html" %}
+
+
+<center>
+
+<div class="content-wrapper">
+    <section class="content-header text-center">
+        <h1 class="text-primary fw-bold">Add Category</h1>
+    </section>
+    <section class="content d-flex justify-content-center">
+        <div class="box shadow-lg p-4 bg-white rounded" style="max-width: 500px; width: 100%;">
+            <div class="box-body">
+                <form action="" method="post">
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-bold">Category</label>
+                        <input type="text" id="category" name="category" class="form-control" placeholder="Enter Category" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" name="submit" class="btn btn-primary">Add Category</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+</center>
+
+{% include "author/author_footer.html" %}

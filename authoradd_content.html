@@ -1,0 +1,58 @@
+{% include "author/author_header.html" %}
+
+<center>
+
+<div class="content-wrapper">
+    <section class="content-header text-center">
+        <h1 class="text-primary fw-bold">Add Content</h1>
+    </section>
+    <section class="content d-flex justify-content-center">
+        <div class="box shadow-lg p-4 bg-white rounded" style="max-width: 600px; width: 100%;">
+            <div class="box-body">
+                <form action="" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-bold"> Category</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="" selected disabled>Select category</option>
+                            {% for i in data %}
+                                <option value="{{ i.id }}">{{ i.category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Title</label>
+                        <input type="text" id="title" name="title" class="form-control" placeholder="Enter title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label fw-bold">Content</label>
+                        <textarea id="content" name="content" class="form-control" placeholder="Enter Content" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="published_date" class="form-label fw-bold">Published Date</label>
+                        <input type="date" id="published_date" name="published_date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="seo_title" class="form-label fw-bold">SEO Title</label>
+                        <input type="text" id="seo_title" name="seo_title" class="form-control" placeholder="Enter SEO title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="photo" class="form-label fw-bold">Photo</label>
+                        <input type="file" id="photo" name="photo" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Description</label>
+                        <input type="text" id="description" name="description" class="form-control" placeholder="Enter Description" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+</center>
+
+  {% include "author/author_footer.html" %}

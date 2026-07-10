@@ -1,0 +1,106 @@
+{% include "admin/admin_header.html" %}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .content-wrapper {
+        margin-top: 20px;
+    }
+    .box {
+        border: 1px solid #dee2e6;
+    }
+    .table {
+        border-collapse: collapse;
+    }
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+    .table th, .table td {
+        vertical-align: middle;
+    }
+    .img-thumbnail {
+        object-fit: cover;
+    }
+    .btn-sm {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+    @media (max-width: 992px) {
+        .table-responsive {
+            overflow-x: auto;
+        }
+        .btn-sm {
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+<center>
+<div class="content-wrapper">
+    <section class="content-header text-center">
+        <h1 class="text-primary fw-bold">Author Details</h1>
+    </section>
+    <section class="content d-flex justify-content-center">
+        <div class="box shadow-lg p-4 bg-white rounded" style="max-width: 900px; width: 100%;">
+            <div class="box-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>DOB</th>
+                                <th>Gender</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                               
+                                <th>Profile Picture</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.firstname }}</td>
+                                <td>{{ i.lastname }}</td>
+                                <td>{{ i.dob }}</td>
+                                <td>{{ i.gender }}</td>
+                                <td class="text-primary">{{ i.email }}</td>
+                                <td>{{ i.phno }}</td>
+                               
+                                <td>
+                                    <img src="{{ i.image }}" class="img-thumbnail rounded-circle" width="60" height="60" alt="Profile Picture">
+                                </td>
+                                <td>
+                                    {% with i.status|lower as status %}
+                                        {% if status == 'approved' %}
+                                            <span class="badge bg-success">Approved</span>
+                                        {% elif status == 'rejected' %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% elif status == 'pending' %}
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <a href="/approve_author/{{ i.LOGIN_id }}" class="btn btn-success btn-sm px-3">✔ Approve</a>
+                                                <a href="/reject_author/{{ i.id }}" class="btn btn-danger btn-sm px-3">✖ Reject</a>
+                                            </div>
+                                        {% else %}
+                                            <span class="badge bg-warning">{{ i.status }}</span>
+                                        {% endif %}
+                                    {% endwith %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</center>
+
+{% include "admin/admin_footer.html" %}

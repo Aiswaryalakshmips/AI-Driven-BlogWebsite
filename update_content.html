@@ -1,0 +1,65 @@
+{% include "author/author_header.html" %}
+<div class="content-wrapper">
+    <section class="content-header">
+      <center><h1> ADD CONTENT</h1></center>
+    </section>
+    <section class="content">
+        <div class="form-group">
+            <form action="" method="post" enctype="multipart/form-data">
+            <table align="center" border="1" cellpadding="5" cellspacing="0">
+                <tr>
+                    <td><label for="category">Select Category:</label></td>
+                    <td>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="" selected disabled>select category</option>
+                            {% for i in data %}
+                                <option value="{{ i.id }}">{{ i.category }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+                
+            <tr>
+                <td><label for="name">title</label></td>
+                <td><input type="text" id="title" name="title" placeholder="Enter title"></td>
+            </tr>
+
+            <tr>
+                <td><label for="name">Content</label></td>
+                <td><textarea id="content"  name="content" placeholder="Enter Content" required></textarea></td>
+            </tr>
+
+            <tr>
+                <td><label for="name">Published date</label></td>
+               <td><input type="date" id="published_date" name="published_date" placeholder="Enter Published date" required></td>
+            </tr>
+
+            <tr>
+               <td><label for="name">SEO title</title></label></td>
+               <td><input type="text" id="seo_title" name="seo_title" placeholder="Enter SEO title" required></td>
+            </tr>
+
+            
+            <tr>
+                <td><label for="name">Photo</label></td>
+                <td><input type="file" id="photo" name="photo"  required></td>
+             </tr>
+
+            <tr>
+               <td><label for="name">Description</label></td>
+               <td><input type="text" id="description" name="description" placeholder="Enter Description" required></td>
+            </tr>
+
+              
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit" name="submit" required="">Submit</button>
+                    <button type="reset">Reset</button>
+                </td>
+            </tr>
+            </form>
+        </table>
+        </div>  
+    </section> 
+  </div>
+  {% include "author/author_footer.html" %}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Chat Container */
+        #chatContainer {
+            width: 40%;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #ff99cc; /* Light pink border */
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        /* Chat Window */
+        .chat-window {
+            border: none;
+            height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Messages */
+        .message {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            max-width: 75%;
+            word-wrap: break-word;
+            display: inline-block;
+        }
+
+        .user {
+            background-color: #ffdab9; /* Light Peach */
+            color: black;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .bot {
+            background-color: #4caf50; /* Green */
+            color: white;
+            align-self: flex-start;
+            text-align: left;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        textarea {
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 16px;
+            resize: none;
+        }
+
+        button {
+            width: 18%;
+            background: #e87aad;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e87aad;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #chatContainer {
+                width: 80%;
+            }
+
+            textarea {
+                font-size: 14px;
+            }
+
+            button {
+                font-size: 14px;
+            }
+        }
+    </style>
+    <script>
+        async function sendMessage() {
+            const messageInput = document.getElementById('message');
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            displayMessage('User', message);
+            messageInput.value = ''; // Clear input field
+
+            try {
+                const response = await fetch('/chat/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                displayMessage('Bot', data.response);
+            } catch (error) {
+                displayMessage('Bot', 'Sorry, something went wrong. Please try again.');
+            }
+        }
+
+        function displayMessage(sender, text) {
+            const chatWindow = document.getElementById('chatWindow');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + sender.toLowerCase();
+            messageDiv.innerText = text;
+            chatWindow.appendChild(messageDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Scroll to bottom
+        }
+    </script>
+</head>
+<body>
+    <div id="chatContainer">
+        <h1>Chat with Bot</h1>
+        <div id="chatWindow" class="chat-window"></div>
+        <div class="input-area">
+            <textarea id="message" placeholder="Type a message..." rows="2"></textarea>
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</body>
+</html>

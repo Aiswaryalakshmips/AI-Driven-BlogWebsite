@@ -1,0 +1,120 @@
+{% include 'author/author_header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border: 2px solid #ff99cc; /* Table-like border */
+        }
+        .form-control {
+            border-radius: 10px;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .btn-primary {
+            width: 100%;
+            font-weight: bold;
+            border-radius: 10px;
+            padding: 10px;
+            background-color: #f98ac1;
+            border-color: #e37caf;
+        }
+        .btn-primary:hover {
+            background-color: #ff66a3;
+            border-color: #ff66a3;
+        }
+        .profile-img {
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #ff99cc; /* Light pink heading */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Edit Profile</h2>
+        <form action="" method="post" enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="firstname" class="form-control" value="{{data.firstname}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="lastname" class="form-control" value="{{data.lastname}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dob" class="form-control" value="{{data.dob}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Gender</label>
+                    <div>
+                        <input type="radio" name="gender" value="Male" {% if data.gender == 'Male' %}checked{% endif %}> Male
+                        <input type="radio" name="gender" value="Female" {% if data.gender == 'Female' %}checked{% endif %}> Female
+                        <input type="radio" name="gender" value="Other" {% if data.gender == 'Other' %}checked{% endif %}> Other
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{data.email}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{data.phone}}">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Profile Image</label>
+                    <input type="file" name="image" class="form-control">
+                    <img src="{{data.image}}" width="100" class="profile-img mt-2">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">State</label>
+                    <input type="text" name="state" class="form-control" value="{{data.state}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">District</label>
+                    <input type="text" name="district" class="form-control" value="{{data.district}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Place</label>
+                    <input type="text" name="place" class="form-control" value="{{data.place}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Pincode</label>
+                    <input type="text" name="pincode" class="form-control" value="{{data.pincode}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Post</label>
+                    <input type="text" name="post" class="form-control" value="{{data.post}}">
+                </div>
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+{% include 'author/author_footer.html' %}

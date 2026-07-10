@@ -1,0 +1,37 @@
+{% include "admin/admin_header.html" %}
+    <center>
+        <h1> VIEW VERIFIED AUTHOR DETAILS</h1>
+       <form action="" method="POST">
+    <table border="1">
+        <tr>
+            <th>Slno</th>
+            <th>AUTHOR FIRST NAME</th>
+            <th>AUTHOR LAST NAME</th>
+            <th>DOB</th>
+            <th>GENDER</th>
+            <th>EMAIL</th>
+            <th>PHONE</th>
+           
+            <th>PROFILE PICTURE</th>
+            <th>STATUS</th>
+        </tr>
+        {% for i in data%}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.firstname}}</td>
+            <td>{{i.lastname}}</td>
+            <td>{{i.dob}}</td>
+            <td>{{i.gender}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.phno}}</td>
+           <td><img src="{{i.image}}" width="100" class="profile-img mt-2"></td> 
+
+            <td>{{i.profilepicture}}</td>
+            <td>{{i.status}}</td>
+            
+        </tr>
+        {% endfor %}
+</table>
+</form>
+    </center>
+ {% include "admin/admin_footer.html" %}

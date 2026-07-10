@@ -1,0 +1,43 @@
+{% include "author/author_header.html" %}
+
+
+<center>
+<div class="content-wrapper">
+    <section class="content-header text-center">
+        <h1 class="text-primary fw-bold">View Comments</h1>
+    </section>
+    <section class="content d-flex justify-content-center">
+        <div class="box shadow-lg p-4 bg-white rounded" style="max-width: 800px; width: 100%;">
+            <div class="box-body">
+                <form action="" method="post" enctype="multipart/form-data">
+                    <table class="table table-bordered table-striped text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>SL No</th>
+                                <th>Content</th>
+                                <th>Category</th>
+                                <th>Comment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.CONTENT.content }}</td>
+                                <td>{{ i.CATEGORY.category }}</td>
+                                <td>{{ i.comment }}</td>
+                                <td>{{ i.date }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+</center>
+{% include "author/author_footer.html" %}
